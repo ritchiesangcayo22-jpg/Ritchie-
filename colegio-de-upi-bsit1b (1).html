@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colegio de Upi Inc. — BSIT-1B</title>
+<style>
+  :root{
+    --navy:#0f2a52;
+    --blue:#1d4e89;
+    --blue-2:#2f6db3;
+    --gold:#d9a521;
+    --gold-soft:#f6e6bd;
+    --bg:#f3f6fb;
+    --card:#ffffff;
+    --text:#1d2735;
+    --muted:#5c6b80;
+    --line:#dce4ef;
+    --green:#1f8a5b;
+    --red:#c63b3b;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(15,42,82,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--text);
+    display:flex;flex-direction:column;min-height:100vh;
+  }
+
+  /* ===== Header ===== */
+  header.topbar{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--blue-2) 100%);
+    color:#fff;position:sticky;top:0;z-index:50;
+    box-shadow:0 2px 12px rgba(15,42,82,.25);
+  }
+  .topbar-inner{
+    max-width:1080px;margin:0 auto;padding:12px 20px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .crest{width:48px;height:48px;flex:0 0 auto}
+  .brand h1{font-size:1.15rem;letter-spacing:.3px;line-height:1.25}
+  .brand p{font-size:.82rem;color:var(--gold-soft)}
+  .topnav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .topnav button{
+    background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);
+    padding:8px 14px;border-radius:999px;font-size:.85rem;cursor:pointer;transition:.2s;
+  }
+  .topnav button:hover{background:rgba(255,255,255,.25)}
+  .topnav button.primary{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:600}
+
+  main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+
+  /* ===== Landing / Auth layout ===== */
+  .auth-grid{
+    display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:stretch;
+  }
+  @media(max-width:860px){.auth-grid{grid-template-columns:1fr}}
+  .hero{
+    background:linear-gradient(160deg,var(--navy),var(--blue-2));
+    color:#fff;border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;justify-content:center;gap:16px;
+  }
+  .hero h2{font-size:1.6rem;line-height:1.3}
+  .hero h2 span{color:var(--gold)}
+  .hero p{color:#d7e3f3;font-size:.95rem;line-height:1.6}
+  .hero ul{list-style:none;display:grid;gap:10px;margin-top:6px}
+  .hero li{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:#e9f0fa}
+  .hero li .dot{color:var(--gold);font-weight:700}
+  .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+    padding:6px 12px;border-radius:999px;font-size:.78rem}
+
+  .card{
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:28px;
+  }
+  .tabs{display:flex;background:#e9eff7;border-radius:10px;padding:4px;margin-bottom:20px}
+  .tabs button{
+    flex:1;border:0;background:transparent;padding:10px;border-radius:8px;
+    font-size:.92rem;font-weight:600;color:var(--muted);cursor:pointer;transition:.2s;
+  }
+  .tabs button.active{background:#fff;color:var(--blue);box-shadow:0 2px 6px rgba(15,42,82,.12)}
+
+  .field{margin-bottom:15px}
+  .field label{display:block;font-size:.84rem;font-weight:600;color:var(--text);margin-bottom:6px}
+  .field label .req{color:var(--red)}
+  .field input,.field select{
+    width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:9px;
+    font-size:.93rem;background:#fbfdff;transition:.15s;
+  }
+  .field input:focus{outline:none;border-color:var(--blue-2);box-shadow:0 0 0 3px rgba(47,109,179,.15)}
+  .field .hint{font-size:.76rem;color:var(--muted);margin-top:4px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.row2{grid-template-columns:1fr}}
+
+  .btn{
+    width:100%;padding:12px;border:0;border-radius:10px;font-size:.95rem;font-weight:600;
+    cursor:pointer;transition:.2s;
+  }
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--navy)}
+  .btn-gold{background:var(--gold);color:var(--navy)}
+  .btn-gold:hover{filter:brightness(.96)}
+
+  .divider{display:flex;align-items:center;gap:12px;color:var(--muted);
+    font-size:.8rem;margin:16px 0}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .btn-google{
+    width:100%;display:flex;align-items:center;justify-content:center;gap:10px;
+    background:#fff;border:1px solid var(--line);padding:11px;border-radius:10px;
+    font-size:.92rem;font-weight:600;color:var(--text);cursor:pointer;transition:.2s;
+  }
+  .btn-google:hover{background:#f5f8fc;border-color:#c7d5e6}
+  .btn-google svg{width:18px;height:18px}
+
+  .switch-line{text-align:center;font-size:.84rem;color:var(--muted);margin-top:16px}
+  .switch-line a{color:var(--blue-2);font-weight:600;cursor:pointer;text-decoration:none}
+  .switch-line a:hover{text-decoration:underline}
+
+  .alert{padding:10px 13px;border-radius:9px;font-size:.84rem;margin-bottom:14px;display:none}
+  .alert.err{display:block;background:#fdecec;color:var(--red);border:1px solid #f5c6c6}
+  .alert.ok{display:block;background:#e9f7f0;color:var(--green);border:1px solid #bfe6d3}
+
+  /* ===== Dashboard ===== */
+  .dash-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+  .dash-head h2{font-size:1.4rem}
+  .dash-head p{color:var(--muted);font-size:.88rem}
+  .grid-2{display:grid;grid-template-columns:1fr 1.4fr;gap:22px}
+  @media(max-width:860px){.grid-2{grid-template-columns:1fr}}
+
+  .profile-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;text-align:center}
+  .avatar{
+    width:84px;height:84px;border-radius:50%;margin:0 auto 14px;
+    background:linear-gradient(135deg,var(--blue-2),var(--gold));
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:1.8rem;font-weight:700;letter-spacing:1px;
+  }
+  .profile-card h3{font-size:1.1rem}
+  .profile-card .uname{color:var(--muted);font-size:.85rem;margin:3px 0 14px}
+  .info-list{text-align:left;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px}
+  .info-list .row{display:flex;justify-content:space-between;gap:12px;font-size:.86rem}
+  .info-list .row b{color:var(--muted);font-weight:600}
+  .method-pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:.75rem;font-weight:700}
+  .method-pill.google{background:#eef4fd;color:#1a73e8}
+  .method-pill.email{background:#fdf3dc;color:#9a6f08}
+
+  .panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .panel h3{font-size:1.02rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  table{width:100%;border-collapse:collapse;font-size:.85rem}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.5px}
+  tr:last-child td{border-bottom:0}
+  .empty{color:var(--muted);font-size:.86rem;text-align:center;padding:22px 0}
+
+  .notice{background:var(--gold-soft);border:1px solid #ecd28a;color:#6e5208;
+    border-radius:10px;padding:12px 15px;font-size:.83rem;margin-bottom:20px;line-height:1.5}
+
+  /* ===== Modal (Google demo) ===== */
+  .overlay{
+    position:fixed;inset:0;background:rgba(15,30,55,.55);z-index:100;
+    display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .overlay.open{display:flex}
+  .modal{background:#fff;border-radius:16px;width:100%;max-width:420px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .modal h3{font-size:1.05rem;margin-bottom:4px}
+  .modal p.sub{font-size:.84rem;color:var(--muted);margin-bottom:18px}
+  .g-account{display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer;background:#fff}
+  .g-account:hover{background:#f5f8fc}
+  .g-avatar{width:38px;height:38px;border-radius:50%;background:#e8f0fb;color:var(--blue);
+    display:flex;align-items:center;justify-content:center;font-weight:700}
+  .g-account .meta b{display:block;font-size:.88rem}
+  .g-account .meta span{font-size:.78rem;color:var(--muted)}
+  .modal .close-btn{margin-top:10px;background:none;border:0;color:var(--muted);font-size:.84rem;cursor:pointer;width:100%}
+
+  /* ===== Toast ===== */
+  #toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;font-size:.88rem;
+    opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90%;text-align:center;
+  }
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  footer{background:var(--navy);color:#cdd9ea;text-align:center;padding:18px;font-size:.8rem}
+  footer b{color:#fff}
+  .view{display:none}
+  .view.active{display:block}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <svg class="crest" viewBox="0 0 64 64" aria-label="school crest">
+      <circle cx="32" cy="32" r="30" fill="#fff"/>
+      <circle cx="32" cy="32" r="30" fill="none" stroke="#d9a521" stroke-width="2"/>
+      <path d="M32 12 L52 20 L52 34 C52 44 43 50 32 52 C21 50 12 44 12 34 L12 20 Z" fill="#1d4e89"/>
+      <path d="M32 17 L47 23 L47 33 C47 41 40 45 32 47 C24 45 17 41 17 33 L17 23 Z" fill="#0f2a52"/>
+      <path d="M24 30 h16 v3 h-16 z M26 35 h12 v3 h-12 z M28 40 h8 v3 h-8 z" fill="#d9a521"/>
+      <path d="M14 20 L32 13 L50 20" stroke="#fff" stroke-width="2" fill="none"/>
+    </svg>
+    <div class="brand">
+      <h1>Colegio de Upi Inc.</h1>
+      <p>Bachelor of Science in Information Technology — Section BSIT-1B</p>
+    </div>
+    <nav class="topnav" id="topNav">
+      <button onclick="showView('login')" id="navLogin">Sign In</button>
+      <button onclick="showView('signup')" id="navSignup" class="primary">Create Account</button>
+      <button onclick="showView('dashboard')" id="navDash" style="display:none">Dashboard</button>
+      <button onclick="logout()" id="navLogout" style="display:none">Log Out</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= VIEW: LOGIN ================= -->
+<section class="view active" id="view-login">
+  <div class="auth-grid">
+    <div class="hero">
+      <h2>Welcome to <span>Colegio de Upi Inc.</span><br>BSIT-1B Portal</h2>
+      <p>The official class portal for Information Technology students. Sign in to access your profile and the BSIT-1B student directory.</p>
+      <ul>
+        <li><span class="dot">●</span><span>Secure student account with Full Name, Username, and Student ID No.</span></li>
+        <li><span class="dot">●</span><span>Sign in with your Google account or your registered email and password.</span></li>
+        <li><span class="dot">●</span><span>View the complete list of BSIT-1B enrollees.</span></li>
+      </ul>
+      <div class="badge-row">
+        <span class="badge">BSIT Program</span>
+        <span class="badge">1st Year — Block B</span>
+        <span class="badge">Upi, Maguindanao del Norte</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="active" id="tabLogin" onclick="switchAuth('login')">Sign In</button>
+        <button id="tabSignup" onclick="switchAuth('signup')">Create Account</button>
+      </div>
+
+      <div class="alert" id="loginAlert"></div>
+
+      <button class="btn-google" onclick="openGoogleModal()">
+        <svg viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.6-1.2 3-2.5 3.9l3.9 3c2.3-2.1 3.6-5.2 3.6-9.1z"/>
+          <path fill="#34A853" d="M12 24c3.4 0 6.3-1.1 8.4-2.9l-3.9-3c-1.1.7-2.6 1.2-4.5 1.2-3.4 0-6.3-2.3-7.3-5.4H.1l-3.8 2.9C2.3 21.3 6.8 24 12 24z"/>
+          <path fill="#FBBC05" d="M4.7 13.9c-.3-.7-.5-1.5-.5-2.3s.2-1.6.5-2.3L.1 6.4C-.1 7.5 0 8.7 0 9.9s-.1 2.4.1 3.6l4.6-2.9z"/>
+          <path fill="#EA4335" d="M12 4.7c1.8 0 3.4.6 4.6 1.8l3.5-3.5C18.3 1.1 15.4 0 12 0 6.8 0 2.3 2.7.1 6.4l4.6 2.9C5.7 7 8.6 4.7 12 4.7z"/>
+        </svg>
+        Sign in with Google
+      </button>
+
+      <div class="divider">or sign in with email</div>
+
+      <form id="loginForm" onsubmit="return doLogin(event)">
+        <div class="field">
+          <label for="loginEmail">Email Address <span class="req">*</span></label>
+          <input type="email" id="loginEmail" placeholder="e.g. jdelacruz@student.cdu.edu.ph" required>
+        </div>
+        <div class="field">
+          <label for="loginPass">Password <span class="req">*</span></label>
+          <input type="password" id="loginPass" placeholder="Your password" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+
+      <p class="switch-line">New student? <a onclick="switchAuth('signup')">Create your account now</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIEW: SIGNUP ================= -->
+<section class="view" id="view-signup">
+  <div class="auth-grid">
+    <div class="hero" style="justify-content:flex-start">
+      <h2>Create your <span>BSIT-1B</span> account</h2>
+      <p>Register once with your student details. Use the same email and password every time you sign in.</p>
+      <ul>
+        <li><span class="dot">●</span><span>Full Name — as written on your school records</span></li>
+        <li><span class="dot">●</span><span>Username — your unique login name (no spaces)</span></li>
+        <li><span class="dot">●</span><span>ID No. — your official student identification number</span></li>
+      </ul>
+      <div class="badge-row">
+        <span class="badge">Required: Full Name</span>
+        <span class="badge">Required: Username</span>
+        <span class="badge">Required: ID No.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button id="tabLogin2" onclick="switchAuth('login')">Sign In</button>
+        <button class="active" id="tabSignup2">Create Account</button>
+      </div>
+      <div class="alert" id="signupAlert"></div>
+
+      <form id="signupForm" onsubmit="return doSignup(event)">
+        <div class="field">
+          <label for="suFull">Full Name <span class="req">*</span></label>
+          <input type="text" id="suFull" placeholder="e.g. Juan P. Dela Cruz" required>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="suUser">Username <span class="req">*</span></label>
+            <input type="text" id="suUser" placeholder="e.g. jdelacruz" required>
+            <div class="hint">Letters, numbers, underscore only; no spaces.</div>
+          </div>
+          <div class="field">
+            <label for="suId">Student ID No. <span class="req">*</span></label>
+            <input type="text" id="suId" placeholder="e.g. CDU-2026-0145" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="suEmail">Email Address <span class="req">*</span></label>
+          <input type="email" id="suEmail" placeholder="e.g. jdelacruz@student.cdu.edu.ph" required>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="suPass">Password <span class="req">*</span></label>
+            <input type="password" id="suPass" placeholder="Min. 6 characters" required>
+          </div>
+          <div class="field">
+            <label for="suPass2">Confirm Password <span class="req">*</span></label>
+            <input type="password" id="suPass2" placeholder="Repeat password" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-gold">Create My Account</button>
+      </form>
+
+      <p class="switch-line">Already have an account? <a onclick="switchAuth('login')">Sign in here</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIEW: DASHBOARD ================= -->
+<section class="view" id="view-dashboard">
+  <div class="notice">
+    <b>Demo mode:</b> Student records are saved on this browser only (local storage). The Google button simulates Google sign-in; a real Google OAuth login requires a server and verified Google Cloud credentials.
+  </div>
+  <div class="dash-head">
+    <div>
+      <h2 id="dashGreeting">Student Dashboard</h2>
+      <p>Colegio de Upi Inc. — BSIT-1B Class Portal</p>
+    </div>
+    <button class="btn btn-primary" style="width:auto;padding:10px 20px" onclick="logout()">Log Out</button>
+  </div>
+
+  <div class="grid-2">
+    <div class="profile-card">
+      <div class="avatar" id="profAvatar">—</div>
+      <h3 id="profName">—</h3>
+      <p class="uname" id="profUser">@username</p>
+      <div class="info-list">
+        <div class="row"><b>Student ID No.</b><span id="profId">—</span></div>
+        <div class="row"><b>Email</b><span id="profEmail">—</span></div>
+        <div class="row"><b>Section</b><span>BSIT-1B</span></div>
+        <div class="row"><b>Sign-in Method</b><span id="profMethod" class="method-pill email">Email</span></div>
+        <div class="row"><b>Account Since</b><span id="profDate">—</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>👩‍🎓 Registered BSIT-1B Students</h3>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Full Name</th><th>Username</th><th>ID No.</th><th>Method</th></tr>
+          </thead>
+          <tbody id="studentTable"></tbody>
+        </table>
+        <p class="empty" id="tableEmpty">No registered students yet. Be the first to create an account.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= GOOGLE MODAL ================= -->
+<div class="overlay" id="gOverlay">
+  <div class="modal">
+    <h3>Sign in with Google</h3>
+    <p class="sub">Choose a Google account to continue to Colegio de Upi Inc. — BSIT-1B</p>
+
+    <div class="g-account" onclick="googleDemo('juan.cruz@gmail.com','Juan P. Dela Cruz')">
+      <div class="g-avatar">J</div>
+      <div class="meta"><b>Juan P. Dela Cruz</b><span>juan.cruz@gmail.com</span></div>
+    </div>
+    <div class="g-account" onclick="googleDemo('maria.santos@gmail.com','Maria B. Santos')">
+      <div class="g-avatar">M</div>
+      <div class="meta"><b>Maria B. Santos</b><span>maria.santos@gmail.com</span></div>
+    </div>
+
+    <form id="gForm" onsubmit="return googleCustom(event)" style="margin-top:14px">
+      <div class="field">
+        <label for="gEmail">Use another Google email</label>
+        <input type="email" id="gEmail" placeholder="name@gmail.com" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="padding:10px">Continue with this email</button>
+    </form>
+    <button class="close-btn" onclick="closeGoogleModal()">Cancel</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<footer>
+  <b>Colegio de Upi Inc.</b> · BSIT-1B Portal · Information Technology Department · Upi, Maguindanao del Norte
+</footer>
+
+<script>
+/* ==================== STORAGE LAYER ==================== */
+const LS_USERS = "cdu_bsit1b_users";
+const LS_SESSION = "cdu_bsit1b_session";
+
+function getUsers(){
+  try { return JSON.parse(localStorage.getItem(LS_USERS)) || []; }
+  catch(e){ return []; }
+}
+function saveUsers(u){ localStorage.setItem(LS_USERS, JSON.stringify(u)); }
+function getSession(){
+  try { return JSON.parse(localStorage.getItem(LS_SESSION)); }
+  catch(e){ return null; }
+}
+function setSession(id){ localStorage.setItem(LS_SESSION, JSON.stringify({ userId: id, at: Date.now() })); }
+function clearSession(){ localStorage.removeItem(LS_SESSION); }
+
+/* ==================== HELPERS ==================== */
+function $(id){ return document.getElementById(id); }
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 2600);
+}
+function showAlert(id, msg, type){
+  const el = $(id);
+  el.textContent = msg;
+  el.className = "alert " + type;
+}
+function clearAlert(id){ $(id).className = "alert"; $(id).textContent = ""; }
+function initials(name){
+  return name.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+}
+function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+/* ==================== VIEW ROUTING ==================== */
+function showView(name){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  $("view-" + name).classList.add("active");
+  const loggedIn = !!getSession();
+  $("navLogin").style.display = loggedIn ? "none" : "";
+  $("navSignup").style.display = loggedIn ? "none" : "";
+  $("navDash").style.display = loggedIn ? "" : "none";
+  $("navLogout").style.display = loggedIn ? "" : "none";
+  window.scrollTo(0,0);
+}
+function switchAuth(mode){
+  showView(mode);
+  $("tabLogin").classList.toggle("active", mode==="login");
+  $("tabSignup").classList.toggle("active", mode==="signup");
+  $("tabLogin2").classList.toggle("active", mode==="login");
+  $("tabSignup2").classList.toggle("active", mode==="signup");
+  clearAlert("loginAlert"); clearAlert("signupAlert");
+}
+
+/* ==================== SIGN UP (EMAIL) ==================== */
+function doSignup(e){
+  e.preventDefault();
+  clearAlert("signupAlert");
+
+  const full = $("suFull").value.trim();
+  const user = $("suUser").value.trim();
+  const idNo = $("suId").value.trim();
+  const email = $("suEmail").value.trim();
+  const pass = $("suPass").value;
+  const pass2 = $("suPass2").value;
+
+  if(full.length < 3){ showAlert("signupAlert","Please enter your complete full name.","err"); return false; }
+  if(!/^[A-Za-z0-9_]+$/.test(user)){ showAlert("signupAlert","Username may only contain letters, numbers, and underscores (no spaces).","err"); return false; }
+  if(idNo.length < 3){ showAlert("signupAlert","Please enter a valid Student ID No.","err"); return false; }
+  if(!validEmail(email)){ showAlert("signupAlert","Please enter a valid email address.","err"); return false; }
+  if(pass.length < 6){ showAlert("signupAlert","Password must be at least 6 characters.","err"); return false; }
+  if(pass !== pass2){ showAlert("signupAlert","Passwords do not match.","err"); return false; }
+
+  const users = getUsers();
+  if(users.some(u=>u.username.toLowerCase() === user.toLowerCase())){
+    showAlert("signupAlert","That username is already taken. Choose another.","err"); return false;
+  }
+  if(users.some(u=>u.email.toLowerCase() === email.toLowerCase())){
+    showAlert("signupAlert","An account with this email already exists. Try signing in.","err"); return false;
+  }
+  if(users.some(u=>u.idNo === idNo)){
+    showAlert("signupAlert","This Student ID No. is already registered.","err"); return false;
+  }
+
+  const record = {
+    id: "u" + Date.now(),
+    fullName: full,
+    username: user,
+    idNo: idNo,
+    email: email,
+    password: pass,
+    method: "email",
+    createdAt: new Date().toLocaleDateString("en-PH",{year:"numeric",month:"short",day:"numeric"})
+  };
+  users.push(record);
+  saveUsers(users);
+  setSession(record.id);
+  toast("Account created. Welcome, " + full + "!");
+  renderDashboard();
+  showView("dashboard");
+  $("signupForm").reset();
+  return false;
+}
+
+/* ==================== SIGN IN (EMAIL) ==================== */
+function doLogin(e){
+  e.preventDefault();
+  clearAlert("loginAlert");
+  const email = $("loginEmail").value.trim().toLowerCase();
+  const pass = $("loginPass").value;
+  const users = getUsers();
+  const found = users.find(u=>u.method==="email" && u.email.toLowerCase()===email);
+
+  if(!found){ showAlert("loginAlert","No account found with this email. Create an account first.","err"); return false; }
+  if(found.password !== pass){ showAlert("loginAlert","Incorrect password. Please try again.","err"); return false; }
+
+  setSession(found.id);
+  toast("Welcome back, " + found.fullName + "!");
+  renderDashboard();
+  showView("dashboard");
+  $("loginForm").reset();
+  return false;
+}
+
+/* ==================== GOOGLE (DEMO SIMULATION) ==================== */
+function openGoogleModal(){ $("gOverlay").classList.add("open"); }
+function closeGoogleModal(){ $("gOverlay").classList.remove("open"); $("gEmail").value=""; }
+
+function googleDemo(email, fullName){
+  closeGoogleModal();
+  googleSignIn(email, fullName);
+}
+function googleCustom(e){
+  e.preventDefault();
+  const email = $("gEmail").value.trim();
+  if(!validEmail(email)){ toast("Please enter a valid Google email."); return false; }
+  const fullName = email.split("@")[0].replace(/[._]/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+  closeGoogleModal();
+  googleSignIn(email, fullName);
+  return false;
+}
+function googleSignIn(email, fullName){
+  const users = getUsers();
+  let record = users.find(u=>u.method==="google" && u.email.toLowerCase()===email.toLowerCase());
+  if(!record){
+    record = {
+      id: "g" + Date.now(),
+      fullName: fullName,
+      username: email.split("@")[0].replace(/[^a-z0-9_]/gi,"").toLowerCase(),
+      idNo: "— (sign up to link ID)",
+      email: email,
+      password: null,
+      method: "google",
+      createdAt: new Date().toLocaleDateString("en-PH",{year:"numeric",month:"short",day:"numeric"})
+    };
+    users.push(record);
+    saveUsers(users);
+  }
+  setSession(record.id);
+  toast("Signed in with Google as " + fullName);
+  renderDashboard();
+  showView("dashboard");
+}
+
+/* ==================== DASHBOARD ==================== */
+function renderDashboard(){
+  const session = getSession();
+  const users = getUsers();
+  const me = users.find(u=>u.id === (session && session.userId));
+  if(!me){ logout(); return; }
+
+  $("dashGreeting").textContent = "Hello, " + me.fullName.split(" ")[0] + "!";
+  $("profAvatar").textContent = initials(me.fullName);
+  $("profName").textContent = me.fullName;
+  $("profUser").textContent = "@" + me.username;
+  $("profId").textContent = me.idNo;
+  $("profEmail").textContent = me.email;
+  $("profDate").textContent = me.createdAt;
+
+  const pill = $("profMethod");
+  if(me.method === "google"){ pill.textContent = "Google"; pill.className = "method-pill google"; }
+  else { pill.textContent = "Email"; pill.className = "method-pill email"; }
+
+  const tbody = $("studentTable");
+  tbody.innerHTML = "";
+  users.forEach((u,i)=>{
+    const tr = document.createElement("tr");
+    tr.innerHTML =
+      "<td>" + (i+1) + "</td>" +
+      "<td>" + escapeHtml(u.fullName) + "</td>" +
+      "<td>@" + escapeHtml(u.username) + "</td>" +
+      "<td>" + escapeHtml(u.idNo) + "</td>" +
+      "<td><span class='method-pill " + (u.method==="google"?"google":"email") + "'>" + (u.method==="google"?"Google":"Email") + "</span></td>";
+    tbody.appendChild(tr);
+  });
+  $("tableEmpty").style.display = users.length ? "none" : "block";
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function logout(){
+  clearSession();
+  toast("You have been signed out.");
+  showView("login");
+}
+
+/* ==================== INIT ==================== */
+(function init(){
+  const session = getSession();
+  if(session && getUsers().some(u=>u.id===session.userId)){
+    renderDashboard();
+    showView("dashboard");
+  } else {
+    showView("login");
+  }
+})();
+</script>
+</body>
+</html>
